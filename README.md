@@ -31,7 +31,7 @@ pytest
 
 ## Acknowledgements
 
-**This repository is a refactored version of my solution to the DeepML project
+**This repository is a refactored version (using Claude) of my solution to the DeepML project
 ["Build Your Own teenygrad: A Tiny Tensor Autograd Engine"](https://www.deep-ml.com/projects/build-your-own-teenygrad-a-tiny-tensor-autograd-engine).
 DeepML can push each user's work on a project to a public repo automatically, so
 repositories like this one are common. This repo, in particular, aims to be a clean, installable, and
