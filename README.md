@@ -1,5 +1,11 @@
 # Lazygrad: A tinygrad-like Autograd Engine
-We develop a minimal, lightweight deep learning framework from scratch, with the aim of reproducing aspects of the `tinygrad` package. layering a lazy numpy-backed buffer, a reverse-mode automatic differentiation engine, a tensor API, and neural network primitives. We then train a small MLP on a toy digit dataset, mirroring how real autograd libraries like tinygrad work under the hood.
+We develop a minimal, lightweight deep learning framework from scratch, with the aim of reproducing aspects of the `tinygrad` package. Our construction includes:
+- a lazy numpy-backed buffer layer
+- a reverse-mode automatic differentiation engine
+- a tensor API
+- neural network primitives.
+
+We then train a small MLP on a toy digit dataset, mirroring how real autograd libraries work under the hood.
 
 ## How to run
 
