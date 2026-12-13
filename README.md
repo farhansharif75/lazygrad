@@ -9,7 +9,7 @@ architecture of [tinygrad](https://github.com/tinygrad/tinygrad). It includes:
 - neural network primitives (`Linear`, `MLP`, SGD, cross-entropy)
 
 The project ends by training a small MLP on a toy digit dataset, showing how
-real autograd libraries work under the hood.
+real autograd libraries work under the hood. This repo is currently being refactored.
 
 ## Quick start
 
