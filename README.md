@@ -29,6 +29,41 @@ pip install -e ".[dev]"
 pytest
 ```
 
+## Architecture
+
+The library is built in layers. Each layer only knows about the one below it:
+
+```
+Tensor        requires_grad, grad, backward()   autograd bookkeeping
+   ↓
+Function      forward / backward per op         graph edges + gradient rules
+   ↓
+LazyBuffer    unary, binary, reduce, movement   raw computation
+   ↓
+NumPy         ndarray                           storage and arithmetic
+```
+
+Every operation is expressed through a small primitive set: unary ops, binary ops,
+reductions, and three movement ops (reshape, expand, permute). Everything else,
+including softmax, matmul and the loss, is composed from those, so gradients flow
+through all of it automatically.
+
+## Project structure
+
+```
+src/lazygrad/
+  ops.py         op enums (UnaryOps, BinaryOps, ReduceOps, MovementOps)
+  lazybuffer.py  LazyBuffer: the compute layer over NumPy
+  function.py    Function base class and every differentiable op
+  tensor.py      Tensor, broadcasting, and the backward pass
+  nn.py          Linear, MLP, SGD
+  losses.py      sparse categorical cross-entropy
+  data.py        toy digit dataset
+  train.py       training and evaluation helpers
+tests/           pytest suite, including finite-difference gradient checks
+examples/        runnable scripts, such as training the digit MLP
+```
+
 ## Acknowledgements
 
 **This repository is a refactored version (using Claude) of my solution to the DeepML project
