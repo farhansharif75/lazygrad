@@ -31,5 +31,9 @@ pytest
 
 ## Acknowledgements
 
-This project is based on an exercise from the [DeepML](https://www.deep-ml.com/projects/build-your-own-teenygrad-a-tiny-tensor-autograd-engine) website. It is an independent
-educational implementation and is not affiliated with tinygrad or DeepML.
+**This repository is a refactored version of my solution to the DeepML project
+["Build Your Own teenygrad: A Tiny Tensor Autograd Engine"](https://www.deep-ml.com/projects/build-your-own-teenygrad-a-tiny-tensor-autograd-engine).
+DeepML can push each user's work on a project to a public repo automatically, so
+repositories like this one are common. This repo, in particular, aims to be a clean, installable, and
+well-tested version of that engine: it adds a pytest suite with finite-difference
+gradient checks, type hints, docstrings, and a package layout. The work presented here is an independent educational implementation and is not affiliated with tinygrad or DeepML.**
