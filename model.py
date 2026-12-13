@@ -500,10 +500,20 @@ def tensor_log_softmax(x, axis=-1):
 # Step 50 - sparse_categorical_cross_entropy
 def sparse_categorical_cross_entropy(logits, labels):
     t = logits if isinstance(logits, Tensor) else tensor_from_data(logits)
-    log_probs = tensor_log_softmax(t, axis=-1).numpy()
-    labels_flat = np.asarray(labels).astype(int).reshape(-1)
-    picked = log_probs[np.arange(len(labels_flat)), labels_flat]
-    return Tensor(LazyBuffer(np.asarray(-picked.mean(), dtype=np.float64)))
+    n, c = t.shape
+    idx = np.asarray(labels).astype(int).reshape(-1)
+    onehot = np.zeros((n, c), dtype=np.float32)
+    onehot[np.arange(n), idx] = 1.0
+    last = (len(t.shape) - 1,)
+
+    bind_binary_tensor_methods()
+    z = t - Max.apply(t, axis=last)                          
+    lse = Log.apply(Sum.apply(Exp.apply(z), axis=last))
+    logp = z - lse
+    picked = logp * Tensor(onehot)
+    total = Sum.apply(picked, axis=(0, 1))
+    loss = total * Tensor(np.float32(-1.0 / n))
+    return Reshape.apply(loss, shape=())
 
 # Step 51 - Linear
 class Linear:
@@ -557,8 +567,22 @@ def accuracy(logits, labels):
     preds = arr.argmax(axis = -1)
     return float((preds == np.asarray(labels)).mean())
 
-# Step 57 - train_mlp (not yet solved)
-# TODO: implement
+# Step 57 - train_mlp
+def train_mlp(X, y, epochs=50, learning_rate=0.1, hidden=16, seed=0):
+    X = np.asarray(X, dtype=np.float32)
+    y = np.asarray(y).astype(int).reshape(-1)
+    n_features, n_classes = X.shape[1], int(y.max()) + 1
+    model =  MLP(n_features, hidden, n_classes, seed = seed)
+    xt = tensor_from_data(X) 
+    losses = []
+    for _ in range(epochs):
+        logits = model(xt)
+        loss = sparse_categorical_cross_entropy(logits, y)
+        losses.append(float(loss.numpy()))
+        tensor_backward(loss)
+        sgd_step(model.parameters(), learning_rate = learning_rate)
+        zero_grad(model.parameters())
+    return model, losses
 
 # Step 58 - evaluate_mlp (not yet solved)
 # TODO: implement
