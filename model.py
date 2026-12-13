@@ -551,8 +551,11 @@ def make_toy_digit_dataset(num_samples, seed=0):
     X = prototype[y] + noise
     return X, y
 
-# Step 56 - accuracy (not yet solved)
-# TODO: implement
+# Step 56 - accuracy
+def accuracy(logits, labels):
+    arr = np.asarray(logits.data if isinstance(logits, Tensor) else logits)
+    preds = arr.argmax(axis = -1)
+    return float((preds == np.asarray(labels)).mean())
 
 # Step 57 - train_mlp (not yet solved)
 # TODO: implement
