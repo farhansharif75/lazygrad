@@ -395,10 +395,22 @@ def bind_unary_tensor_methods():
 
 # Step 41 - broadcasted
 def broadcasted(x, y):
-    ax, ay = x.data._np, y.data._np
-    broadcast = np.broadcast_arrays(ax, ay)
-    arrx, arry = np.ascontiguousarray(broadcast[0], dtype = np.float32), np.ascontiguousarray(broadcast[1], dtype = np.float32)
-    return tensor_from_data(arrx), tensor_from_data(arry)
+    x = x if isinstance(x, Tensor) else Tensor(x)
+    y = y if isinstance(y, Tensor) else Tensor(y)
+    if not hasattr(broadcasted, "_Expand"):
+        broadcasted._Expand = type("Expand", (Function,), {
+            "forward": expand_function_forward,
+            "backward": expand_function_backward})
+    Expand = broadcasted._Expand
+    target = np.broadcast_shapes(x.shape, y.shape)
+    def to_shape(t):
+        pad = (1,) * (len(target) - len(t.shape)) + t.shape
+        if pad != t.shape:
+            t = Reshape.apply(t, shape=pad)
+        if pad != target:
+            t = Expand.apply(t, shape=target)
+        return t
+    return to_shape(x), to_shape(y)
 
 # Step 42 - bind_binary_tensor_methods
 def bind_binary_tensor_methods():
