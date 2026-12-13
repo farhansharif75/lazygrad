@@ -31,7 +31,7 @@ pytest
 
 ## Acknowledgements
 
-This project is based on an exercise from the DeepML website. It is an independent
+This project is based on an exercise from the [DeepML](https://www.deep-ml.com/projects/build-your-own-teenygrad-a-tiny-tensor-autograd-engine) website. It is an independent
 educational implementation and is not affiliated with tinygrad or DeepML.
 
 ## How to run
