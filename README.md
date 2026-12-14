@@ -1,10 +1,9 @@
 # lazygrad: a tinygrad-like autograd engine
 
-A minimal deep learning framework built from scratch in NumPy, inspired by the
+A minimal deep learning framework built from scratch in NumPy, heavily inspired by the
 architecture of [tinygrad](https://github.com/tinygrad/tinygrad). It includes:
 
-- a buffer layer over NumPy (`LazyBuffer`), structured so that lazy evaluation can be added later
-- a reverse-mode automatic differentiation engine
+- a buffer layer over NumPy (`LazyBuffer`), structured so that lazy evaluation can be added later (this was tinygrad's naming convention until December 2024)
 - a `Tensor` API with broadcasting and movement ops
 - neural network primitives (`Linear`, `MLP`, SGD, cross-entropy)
 
