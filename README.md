@@ -1,4 +1,4 @@
-# lazygrad: a tinygrad-lite autograd engine
+# lazygrad: a tinygrad-like autograd engine
 
 A minimal deep learning framework built from scratch in NumPy, heavily inspired by the
 architecture of [tinygrad](https://github.com/tinygrad/tinygrad). It includes:
