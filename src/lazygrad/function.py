@@ -41,7 +41,7 @@ class Function:
         else:
             self.requires_grad = False
 
-    def forward(self, *buffers: LazyBuffer, **kwargs: Any) -> LazyBuffer:
+    def forward(self, *args: Any, **kwargs: Any) -> LazyBuffer:
         """Compute the output buffer from the input buffers."""
         raise NotImplementedError(f"forward not implemented for {type(self).__name__}")
 
