@@ -1,6 +1,6 @@
 # lazygrad: a tinygrad-like autograd engine
 
-![tests](https://github.com/<farhansharif75>/lazygrad/actions/workflows/tests.yml/badge.svg)
+![tests](https://github.com/farhansharif75/lazygrad/actions/workflows/tests.yml/badge.svg)
 
 A minimal deep learning framework built from scratch in NumPy, inspired by the
 architecture of [tinygrad](https://github.com/tinygrad/tinygrad). It includes:
@@ -17,7 +17,7 @@ real autograd libraries work under the hood. Every op currently executes eagerly
 ## Installation
 
 ```bash
-git clone https://github.com/<you>/lazygrad.git
+git clone https://github.com/farhansharif75/lazygrad.git
 cd lazygrad
 pip install -e ".[dev]"
 ```
