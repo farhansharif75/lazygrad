@@ -6,9 +6,10 @@ arrays directly.
 """
 from __future__ import annotations
 
-from typing import Callable, Dict
+from typing import Callable, Dict, Optional
 
 import numpy as np
+from numpy.typing import DTypeLike
 
 from lazygrad._utils import Axis, Shape
 from lazygrad.ops import BinaryOps, ReduceOps, UnaryOps
@@ -114,7 +115,7 @@ class LazyBuffer:
         """Return the underlying array (not a copy)."""
         return self._np
 
-    def __array__(self, dtype=None, copy=None) -> np.ndarray:
+    def __array__(self, dtype: Optional[DTypeLike] = None, copy: Optional[bool] = None) -> np.ndarray:
         if copy:
             return np.array(self._np, dtype=dtype, copy=True)
         return np.asarray(self._np, dtype=dtype)
