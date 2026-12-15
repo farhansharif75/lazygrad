@@ -47,8 +47,7 @@ def test_loss_uniform_logits_is_log_classes():
 
 def test_loss_confident_prediction():
     loss = sparse_categorical_cross_entropy(Tensor([[10.0, 0.0, 0.0]]), [0])
-    np.testing.assert_allclose(loss.item(), np.log1p(2 * np.exp(-10.0)), rtol=1e-4)
-
+    np.testing.assert_allclose(loss.item(), np.log1p(2 * np.exp(-10.0)), rtol=0, atol=1e-6)
 
 def test_loss_gradient_is_softmax_minus_onehot_over_n():
     x0 = np.array([[1.0, 2.0, 3.0], [0.5, -1.0, 2.0]])
