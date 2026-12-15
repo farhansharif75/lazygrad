@@ -22,3 +22,10 @@ lazygrad = ["py.typed"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.mypy]
+python_version = "3.10"
+files = ["src/lazygrad"]
+warn_unused_ignores = true
+warn_redundant_casts = true
+disallow_untyped_defs = true
