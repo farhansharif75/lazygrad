@@ -7,7 +7,7 @@ name = "lazygrad"
 version = "0.1.0"
 description = "A tiny tensor autograd engine in NumPy, built as an educational exercise."
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 license = { text = "MIT" }
 dependencies = ["numpy>=1.22"]
 
