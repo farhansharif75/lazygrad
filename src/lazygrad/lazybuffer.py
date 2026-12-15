@@ -18,7 +18,7 @@ def _sigmoid(x: np.ndarray) -> np.ndarray:
     with np.errstate(over="ignore"):  # exp overflows to inf; 1/inf == 0 is correct
         return 1 / (1 + np.exp(-x))
 
-
+# Dispatch tables to ops
 _UNARY: Dict[UnaryOps, Callable[[np.ndarray], np.ndarray]] = {
     UnaryOps.NEG: np.negative,
     UnaryOps.RELU: lambda x: np.maximum(x, 0),
