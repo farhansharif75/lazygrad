@@ -7,7 +7,7 @@ can walk it.
 """
 from __future__ import annotations
 
-from typing import Any, List, Optional, Sequence, Tuple, Union
+from typing import Any, List, Optional, Sequence, Set, Tuple, Type, Union
 
 import numpy as np
 
@@ -152,7 +152,7 @@ class Tensor:
     def _as_tensor(other: Data) -> Tensor:
         return other if isinstance(other, Tensor) else Tensor(other)
 
-    def _binary(self, F: type, other: Data, reverse: bool = False) -> Tensor:
+    def _binary(self, F: Type[Function], other: Data, reverse: bool = False) -> Tensor:
         x, y = self, self._as_tensor(other)
         if reverse:
             x, y = y, x
@@ -222,7 +222,7 @@ class Tensor:
         return self.permute(order)
 
     # -- reductions ------------------------------------------------------------
-    def _reduce(self, F: type, axis: Axis, keepdim: bool) -> Tensor:
+    def _reduce(self, F: Type[Function], axis: Axis, keepdim: bool) -> Tensor:
         axes = _normalize_axes(self.ndim, axis)
         out = F.apply(self, axis=axes)  # reduced axes stay as size 1
         if keepdim:
