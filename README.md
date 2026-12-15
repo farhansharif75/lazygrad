@@ -105,5 +105,5 @@ This one aims to be a clean, installable, well-tested version of that engine: it
 adds a pytest suite with finite-difference gradient checks, type hints,
 docstrings, and a package layout.
 
-This is an independent educational implementation and is not affiliated with
-tinygrad or DeepML.
+_This is an independent educational implementation and is not affiliated with
+tinygrad or DeepML._
